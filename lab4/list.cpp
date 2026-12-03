@@ -205,5 +205,4 @@ int main() {
 
     std::cout << "\nStrings list: ";
     words.print();
-
 }
