@@ -73,6 +73,25 @@ public:
 
     List() : head(nullptr), tail(nullptr), count(0) {}
 
+    List(const List& other) : head(nullptr), tail(nullptr), count(0) {
+        for (Iterator it = other.begin(); it != other.end(); ++it) {
+            pushBack(*it);
+        }
+    }
+
+    List& operator=(const List& other) {
+        if (this == &other) {
+            return *this;
+        }
+        while (!isEmpty()) {
+            popFront();
+        }
+        for (Iterator it = other.begin(); it != other.end(); ++it) {
+            pushBack(*it);
+        }
+        return *this;
+    }
+    
     ~List() {
         while (!isEmpty()) {
             popFront();
